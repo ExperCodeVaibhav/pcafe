@@ -7,6 +7,13 @@ if(isset($_GET['table'])) {
     $_SESSION['table_no'] = preg_replace('/[^0-9A-Za-z\-]/', '', $_GET['table']);
 }
 
+// Handle clear table
+if(isset($_GET['clear_table'])) {
+    unset($_SESSION['table_no']);
+    header('Location: index.php');
+    exit;
+}
+
 // Get categories and items
 $cats = $pdo->query('SELECT * FROM categories ORDER BY sort_order, name')->fetchAll(); 
 $items = $pdo->query('SELECT i.*, c.name cname FROM items i JOIN categories c ON c.id = i.category_id WHERE is_active = 1 ORDER BY c.sort_order, i.name')->fetchAll(); 
@@ -47,23 +54,36 @@ if(!empty($_SESSION['cart'])) {
             <div style="display: flex; gap: 1rem; align-items: center; margin-left: auto;">
                 <!-- Table Selection -->
                 <?php if(!empty($_SESSION['table_no'])): ?>
-                    <span class="status-badge status-served">
-                        <i class="fas fa-chair"></i>
-                        Table: <?= $_SESSION['table_no'] ?>
-                    </span>
+                    <div class="table-info">
+                        <span class="status-badge status-served">
+                            <i class="fas fa-chair"></i>
+                            Table: <?= $_SESSION['table_no'] ?>
+                        </span>
+                        <a href="?clear_table=1" class="change-table-btn" title="Change Table">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </div>
                 <?php else: ?>
-                    <form method="get" style="display: flex; gap: 0.5rem; align-items: center;">
-                        <select name="table" class="table-select" required>
-                            <option value="">Select Table</option>
-                            <?php for($i = 1; $i <= 20; $i++): ?>
-                                <option value="<?= $i ?>">Table <?= $i ?></option>
-                            <?php endfor; ?>
-                        </select>
-                        <button type="submit" class="btn secondary">
-                            <i class="fas fa-check"></i>
-                            Set
-                        </button>
-                    </form>
+                    <div class="table-selection">
+                        <form method="get" class="table-form">
+                            <div class="table-input-group">
+                                <select name="table" class="table-select" required>
+                                    <option value="">🪑 Select Your Table</option>
+                                    <?php for($i = 1; $i <= 20; $i++): ?>
+                                        <option value="<?= $i ?>">Table <?= $i ?></option>
+                                    <?php endfor; ?>
+                                </select>
+                                <button type="submit" class="btn secondary table-set-btn">
+                                    <i class="fas fa-check"></i>
+                                    Confirm
+                                </button>
+                            </div>
+                        </form>
+                        <div class="table-help">
+                            <i class="fas fa-info-circle"></i>
+                            Please select your table number to start ordering
+                        </div>
+                    </div>
                 <?php endif; ?>
                 
             </div>
