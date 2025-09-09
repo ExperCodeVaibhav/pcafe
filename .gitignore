@@ -1,0 +1,4 @@
+db/cafedb.sqlite
+public/uploads/*
+.env
+*.log

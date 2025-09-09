@@ -1,0 +1,1 @@
+<?php require_once __DIR__.'/../db/init.php'; unset($_SESSION['admin']); header('Location: login.php');
