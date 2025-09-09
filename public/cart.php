@@ -211,12 +211,27 @@ $table = $_SESSION['table_no'] ?? '';
     </div>
 
     <script>
-        // GSAP Animations
-        gsap.timeline()
-            .from(".header", {duration: 0.8, y: -30, opacity: 0, ease: "power2.out"})
-            .from(".cart-items", {duration: 0.8, x: -50, opacity: 0, ease: "power2.out"}, "-=0.4")
-            .from(".checkout-form", {duration: 0.8, x: 50, opacity: 0, ease: "power2.out"}, "-=0.6")
-            .from(".cart-item", {duration: 0.6, y: 20, opacity: 0, stagger: 0.1, ease: "power2.out"}, "-=0.4");
+        // GSAP Animations - only animate elements that exist
+        const timeline = gsap.timeline();
+        timeline.from(".header", {duration: 0.8, y: -30, opacity: 0, ease: "power2.out"});
+        
+        // Only animate cart elements if they exist
+        if(document.querySelector(".cart-items")) {
+            timeline.from(".cart-items", {duration: 0.8, x: -50, opacity: 0, ease: "power2.out"}, "-=0.4");
+        }
+        
+        if(document.querySelector(".checkout-form")) {
+            timeline.from(".checkout-form", {duration: 0.8, x: 50, opacity: 0, ease: "power2.out"}, "-=0.6");
+        }
+        
+        if(document.querySelectorAll(".cart-item").length > 0) {
+            timeline.from(".cart-item", {duration: 0.6, y: 20, opacity: 0, stagger: 0.1, ease: "power2.out"}, "-=0.4");
+        }
+        
+        // If cart is empty, animate empty state
+        if(document.querySelector("#empty-cart")) {
+            timeline.from("#empty-cart", {duration: 0.8, y: 30, opacity: 0, ease: "power2.out"}, "-=0.4");
+        }
 
         // Remove button animations
         document.querySelectorAll('.remove-btn').forEach(btn => {
