@@ -66,11 +66,6 @@ if(!empty($_SESSION['cart'])) {
                     </form>
                 <?php endif; ?>
                 
-                <!-- Admin Link -->
-                <a href="../admin/login.php" class="btn secondary">
-                    <i class="fas fa-user-shield"></i>
-                    Admin
-                </a>
             </div>
         </header>
 
