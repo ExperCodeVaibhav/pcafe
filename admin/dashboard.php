@@ -54,7 +54,7 @@ $stats = $pdo->query("
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/all.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
     <div class="container">
@@ -268,10 +268,10 @@ $stats = $pdo->query("
 
         // GSAP Animations
         gsap.timeline()
-            .from(".admin-header", {duration: 0.8, y: -30, opacity: 0, ease: "power2.out"})
-            .from(".stat-card", {duration: 0.6, y: 30, opacity: 0, stagger: 0.1, ease: "power2.out"}, "-=0.4")
-            .from(".filters-section", {duration: 0.8, y: 20, opacity: 0, ease: "power2.out"}, "-=0.3")
-            .from(".orders-section", {duration: 0.8, y: 20, opacity: 0, ease: "power2.out"}, "-=0.4");
+            .from(".admin-header", {duration: 0.8, y: -30, ease: "power2.out"})
+            .from(".stat-card", {duration: 0.6, y: 30, stagger: 0.1, ease: "power2.out"}, "-=0.4")
+            .from(".filters-section", {duration: 0.8, y: 20, ease: "power2.out"}, "-=0.3")
+            .from(".orders-section", {duration: 0.8, y: 20, ease: "power2.out"}, "-=0.4");
 
         // Live updates using SSE
         function startLiveUpdates() {
@@ -487,7 +487,9 @@ $stats = $pdo->query("
         .stat-card.revenue {
             border-color: var(--success);
         }
-        
+        div#stats-grid {
+          padding-bottom: 30px;
+         }
         .stat-icon {
             width: 60px;
             height: 60px;
